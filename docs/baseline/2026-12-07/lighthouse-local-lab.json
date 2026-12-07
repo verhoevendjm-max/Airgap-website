@@ -1,0 +1,60 @@
+{
+  "note": "Local lab run (Lighthouse 13.6.0, headless Chrome 158) against repo index.html served from 127.0.0.1. Third-party CDNs (cdnjs GSAP/qrcodejs, Google Fonts) were BLOCKED because the sandbox has no access to them, so render-blocking third-party cost is NOT included. Treat performance as optimistic; re-measure on production with PageSpeed Insights (needs free API key) or Lighthouse CI on a preview deploy.",
+  "capturedAt": "2026-12-07",
+  "mobile": {
+    "scores": {
+      "performance": 98,
+      "accessibility": 93,
+      "best-practices": 96,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.8 s",
+      "largest-contentful-paint": "1.8 s",
+      "total-blocking-time": "0 ms",
+      "cumulative-layout-shift": "0",
+      "speed-index": "1.8 s"
+    },
+    "failingAudits": [
+      "first-contentful-paint",
+      "errors-in-console",
+      "mainthread-work-breakdown",
+      "color-contrast",
+      "heading-order",
+      "label-content-name-mismatch",
+      "unminified-css",
+      "unminified-javascript",
+      "document-latency-insight",
+      "forced-reflow-insight"
+    ]
+  },
+  "desktop": {
+    "scores": {
+      "performance": 100,
+      "accessibility": 91,
+      "best-practices": 96,
+      "seo": 100,
+      "agentic-browsing": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "0.5 s",
+      "largest-contentful-paint": "0.5 s",
+      "total-blocking-time": "0 ms",
+      "cumulative-layout-shift": "0.007",
+      "speed-index": "0.6 s"
+    },
+    "failingAudits": [
+      "errors-in-console",
+      "color-contrast",
+      "heading-order",
+      "label-content-name-mismatch",
+      "landmark-one-main",
+      "unminified-css",
+      "unminified-javascript",
+      "unused-css-rules",
+      "document-latency-insight",
+      "forced-reflow-insight"
+    ]
+  }
+}

@@ -32,26 +32,86 @@ What the reference sites do well, translated into principles — without copying
 
 Anti-patterns to remove: gradient-filled headlines, glassmorphism, glowing eyebrow dots, particle backgrounds, 10-step scroll theatre, speculative future-feature chips.
 
-## 3. Proposed direction: "Instrument, not ad" (for approval)
+## 3. Proposed direction: align with the app (for approval)
 
-Concept: AirGap is a physical, deliberate ritual — two devices, a sealed envelope, a camera. The site should feel like a precise instrument manual / field kit, not a SaaS ad.
+Source of truth: the app style guide of the new ergonomic UX version (14-12-2026), project file `ux-ontwerp/stijlgids/STIJLGIDS.md`, values from `lib/theme/app_theme.dart`. The website should look like the same product. This replaces the earlier paper/ink "instrument" sketch.
 
-- **Colour:** near-white paper (`#FAFAF7`), ink (`#0E1116`), one signal colour used sparingly for "encrypted" state (deep teal or signal orange — to test), a neutral "offline" grey. All text pairs ≥ 4.5:1, large text ≥ 3:1.
-- **Typography:** one characterful grotesk or a serif for display + one workhorse sans; mono only for ciphertext/QR motifs. Self-hosted WOFF2, subset, max 2 families.
-- **Signature visual:** the QR "envelope" as the brand device — a real encrypted QR, an air-gap line separating offline from online in diagrams. Purposeful, not decorative.
-- **Imagery:** real app screenshots and real-device photography of the two-phone ritual.
-- **Motion:** one meaningful animation (message → envelope → across the gap → back), CSS/IntersectionObserver, ≤ 300 ms micro-interactions, fully disabled under `prefers-reduced-motion`. No GSAP needed.
-- **Layout:** 12-col grid, 8 px spacing scale, max 72ch text, section rhythm with clear hierarchy.
-- **Voice:** precise, calm, specific. Every claim links to the Security Model.
+Character: calm, dark, technical, one accent colour, few elements, no decoration, almost no shadow. Depth comes from card colour and a thin border. Dark is the default; a light variant exists.
+
+### Colour tokens
+
+| Token                                      | Dark (default)            | Light                 |
+| ------------------------------------------ | ------------------------- | --------------------- |
+| `--color-bg`                               | `#0A0F14`                 | `#F6F7F9`             |
+| `--color-card`                             | `#121A22`                 | `#FFFFFF`             |
+| `--color-surface` / `--color-surface-2`    | `#182027` / `#1F2832`     | `#EFF1F4` / `#E6E9ED` |
+| `--color-text`                             | `#FFFFFF`                 | `#0A0F14`             |
+| `--color-muted`                            | `#AAB3BC`                 | `#5B6470`             |
+| `--color-border`                           | `rgb(255 255 255 / 8%)`   | `rgb(0 0 0 / 8%)`     |
+| `--color-primary` (fill)                   | `#00A99D`                 | `#00A99D`             |
+| `--color-primary-text` (teal as text/icon) | `#00A99D`                 | `#006E65`             |
+| `--color-on-primary`                       | `#06121A`                 | `#06121A`             |
+| `--color-warning`                          | `#F39C12`                 | text `#8F5400`        |
+| `--color-danger`                           | `#FF4D4F`                 | text `#B71C1C`        |
+| `--color-success`                          | `#2ECC71`                 | text `#17703A`        |
+| `--color-vault`                            | `#5C7CFA`, text `#A5B8FF` | text `#3446B0`        |
+| `--color-courier`                          | `#F39C12`                 | text `#8F5400`        |
+
+Rules:
+
+- Teal means "safe" or "primary action" only. On the website: the main CTA ("Download"/"Start") and nothing AirGap does not itself verify.
+- On light backgrounds use the dark text variants (≥ 4.5:1).
+- No shield or lock imagery next to the Vault/Courier explanation; describe them as labels the user chooses.
+
+### Typography
+
+Inter (self-hosted WOFF2, subset), fallback `Roboto, system-ui, sans-serif`. Tabular numerals for codes.
+
+| Use                    | Size / weight                                                                       |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| Brand / hero title     | 40–44 px app; website hero may scale up with `clamp()`, 800, letter-spacing −0.5 px |
+| Section / screen title | 21–24 px, 700                                                                       |
+| Section label          | 12–13 px, uppercase, 700, letter-spacing 1.6 px, muted                              |
+| Body                   | 14–16 px (website body 16–18 px), line-height 1.4–1.6                               |
+| Code display           | 38 px, 700, letter-spacing 6 px, tabular                                            |
+
+### Shape, space, touch
+
+- Radius: buttons and chips fully round; cards 30 px; inputs 34 px; small blocks 16–18 px.
+- Space: 20 px page edge (mobile), 14–16 px between cards, 16–28 px card padding; website sections on an 8 px scale.
+- Touch targets ≥ 48 px; primary buttons 56 px high pills.
+- Icons: Material Symbols Outlined, 20–24 px, single colour matching adjacent text.
+- Shadows: none or barely visible.
+
+### Components (website versions)
+
+- **Primary button:** 56 px pill, teal fill, `#06121A` text, icon + label.
+- **Secondary button:** pill, card colour, thin border.
+- **Card:** card colour, 8 % border, 30 px radius.
+- **Mode band:** full-width 36 px band, uppercase 12 px/800 — usable as the offline/online divider in the envelope diagram.
+- **Code group / QR capacity bar:** reuse as authentic UI motifs in illustrations.
+
+### Imagery
+
+- App screenshots from project files `ux-ontwerp/bouw/schermen/` (light and dark, fictitious data). Label them **"new version"**, not as the current release; they are rendered from app code, not captured on a real device.
+- One envelope diagram drawn in SVG from these tokens. No stock photos, no AI illustrations.
+
+### Voice
+
+Short, calm, honest. Only say what AirGap can prove ("Saved", "QR shown", never "delivered"/"read"). Imperative instructions. No absolute claims ("unbreakable", "100% secure"), no artificial urgency. Warnings in one sentence with the consequence.
+
+### Motion
+
+One meaningful sequence (message → QR → across the gap → back), CSS + IntersectionObserver, ≤ 300 ms micro-interactions, disabled under `prefers-reduced-motion`. No GSAP.
 
 ## 4. Token structure (to implement after approval)
 
 ```css
 :root {
-  /* color */ --color-paper; --color-ink; --color-ink-2; --color-muted; --color-line; --color-signal; --color-offline; --color-danger;
+  /* color */ see §3 (dark default, light via prefers-color-scheme or [data-theme]);
   /* type  */ --font-display; --font-body; --font-mono; --step--1 … --step-5 (fluid clamp scale);
   /* space */ --space-1 (4px) … --space-10;
-  /* shape */ --radius-s; --radius-m; --shadow-1;
+  /* shape */ --radius-s (16px); --radius-card (30px); --radius-input (34px); --radius-pill (999px);
   /* motion*/ --ease-out; --dur-fast (150ms); --dur-base (250ms);
 }
 ```

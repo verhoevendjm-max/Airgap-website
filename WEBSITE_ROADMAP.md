@@ -9,7 +9,7 @@ Priorities from `WEBSITE_AUDIT.md`. Nothing here is deployed to production witho
 3. How do people buy an access code (price, payment provider, email collected?)
 4. Company/legal details for imprint and privacy policy; security contact address.
 5. Netlify: which site/branch deploys this repo; can deploy previews be enabled on PRs? GitHub Pages: disable?
-6. Approve or adjust the proposed design direction (`DESIGN_SYSTEM.md` §3).
+6. Approve or adjust the proposed design direction (`DESIGN_SYSTEM.md` §3: aligned with the app style guide of 14-12-2026).
 7. Access to the Flutter app repository to verify the claims register.
 
 ## Phase 1 — Fix what is broken (no redesign) · target: 1 week

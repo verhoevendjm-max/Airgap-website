@@ -1,0 +1,33 @@
+.how {position:relative}
+.pairing {justify-items:center;gap:22px;max-width:680px;margin:0 auto clamp(64px,8vw,104px);display:grid}
+.flowHead {align-items:flex-start;gap:16px;width:100%;max-width:680px;margin:0 auto 24px;display:flex}
+.pairing .flowHead {margin-bottom:0}
+.flowHead h3 {margin-bottom:4px}
+.flowHead p {color:var(--muted)}
+.num {background:var(--surface-2);width:40px;height:40px;color:var(--text);font:700 1rem/1 var(--font);font-variant-numeric:tabular-nums;border-radius:50%;flex:none;place-items:center;display:grid}
+.pairStage {border-radius:var(--r-card);background:var(--card);border:1px solid var(--line);justify-content:center;gap:clamp(32px,8vw,80px);width:100%;padding:32px 28px 22px;display:flex;position:relative;box-shadow:inset 0 1px #ffffff0d}
+.pairStage:after {content:"Cameras only";font:600 .6875rem/1 var(--font);color:var(--muted);border:1px dashed var(--line-strong);background:var(--card);white-space:nowrap;border-radius:999px;padding:6px 10px;position:absolute;top:42%;left:50%;transform:translate(-50%,-50%)}
+.screenSwap,.fill {display:contents}
+.fill>* {animation:fadeIn .45s var(--ease)}
+@keyframes fadeIn {0%{opacity:0}}
+.caption {text-align:center;max-width:46ch;min-height:3.2em;color:var(--muted)}
+.caption strong {color:var(--text)}
+.controls {flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;max-width:100%;display:flex}
+.ctl {border:1px solid var(--line-strong);background:var(--card);width:48px;height:48px;color:var(--text);cursor:pointer;border-radius:50%;place-items:center;transition:background .2s;display:grid}
+.ctl:hover:not(:disabled) {background:var(--surface)}
+.ctl:disabled {opacity:.35;cursor:default}
+.play {background:var(--surface-2)}
+.rail {scrollbar-width:none;border:1px solid var(--line);background:#121a22cc;border-radius:999px;gap:4px;max-width:100%;margin:0;padding:4px;list-style:none;display:flex;overflow-x:auto}
+.rail::-webkit-scrollbar {display:none}
+.rail button {min-height:40px;color:var(--muted);font:600 .8125rem/1 var(--font);white-space:nowrap;cursor:pointer;background:0 0;border:0;border-radius:999px;align-items:center;gap:7px;padding:0 12px;transition:background .2s,color .2s;display:inline-flex}
+.rail button:hover {color:var(--text);background:var(--surface)}
+.rail button[data-done=true] {color:var(--text)}
+.rail button[aria-current=step] {color:var(--text);background:var(--surface-2)}
+.railNo {font-variant-numeric:tabular-nums;font-size:.75rem}
+.note {text-align:center;color:var(--muted);margin:40px auto 0;font-size:.875rem}
+@media (max-width:600px) {
+.pairStage {gap:44px;padding-inline:12px}
+.pairStage:after {top:40%}
+}
+.rail li {flex:none}
+.rail {position:relative}

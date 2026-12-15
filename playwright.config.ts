@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Tests run against the static export: build first with `npm run build` (writes web/out).
 // BASE_URL: defaults to the local static server. Point it at a preview deploy
 // or production only for read-only checks (no form submissions run there).
 const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:4173';
@@ -10,6 +11,8 @@ const chromiumLaunch = executablePath ? { launchOptions: { executablePath } } : 
 
 export default defineConfig({
   testDir: './tests',
+  // Visual baselines are opt-in (VISUAL=1) until a human has approved the first set.
+  testIgnore: process.env.VISUAL ? [] : ['**/visual.spec.ts'],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
@@ -31,6 +34,6 @@ export default defineConfig({
       : []),
   ],
   webServer: isLocal
-    ? { command: 'node tools/serve.mjs', url: baseURL, reuseExistingServer: !process.env.CI, timeout: 30_000 }
+    ? { command: 'node tools/serve.mjs web/out', url: baseURL, reuseExistingServer: !process.env.CI, timeout: 30_000 }
     : undefined,
 });

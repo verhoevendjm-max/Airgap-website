@@ -2,31 +2,30 @@
   "name": "airgap-website",
   "private": true,
   "type": "module",
-  "description": "AirGap public marketing website (static). Tooling only; the site itself has no build step.",
+  "description": "AirGap public website. The site lives in web/ (Next.js static export); this root holds the test and quality tooling.",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "serve": "node tools/serve.mjs",
+    "build": "npm --prefix web run build",
+    "serve": "node tools/serve.mjs web/out",
     "test": "playwright test",
-    "test:smoke": "playwright test tests/smoke.spec.ts",
+    "test:site": "playwright test tests/site.spec.ts",
     "test:a11y": "playwright test tests/a11y.spec.ts",
-    "test:visual": "playwright test tests/visual.spec.ts",
-    "test:live": "BASE_URL=https://airgapmessenger.com playwright test tests/smoke.spec.ts --project=desktop-chromium",
+    "test:visual": "VISUAL=1 playwright test tests/visual.spec.ts",
     "lhci": "lhci autorun",
     "links": "linkinator http://127.0.0.1:4173/ --recurse --skip \"^(?!http://127\\.0\\.0\\.1)\"",
-    "validate:html": "html-validate index.html",
-    "format:check": "prettier --check \"tests/**/*.ts\" \"tools/**/*.mjs\" \"*.json\" \"*.md\" \".github/**/*.yml\""
+    "validate:html": "html-validate \"web/out/**/*.html\"",
+    "typecheck": "npm --prefix web run typecheck",
+    "format:check": "prettier --check \"tests/**/*.ts\" \"tools/**/*.mjs\" \"*.json\" \".github/**/*.yml\" \"web/src/**/*.{ts,tsx}\""
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@lhci/cli": "0.16.1",
     "@playwright/test": "1.65.2",
-    "gsap": "3.12.5",
     "html-validate": "11.27.0",
     "linkinator": "8.1.0",
-    "prettier": "3.10.2",
-    "qrcodejs": "1.0.0"
+    "prettier": "3.10.2"
   }
 }

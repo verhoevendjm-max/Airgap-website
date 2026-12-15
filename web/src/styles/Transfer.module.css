@@ -1,0 +1,38 @@
+.stack {justify-items:center;gap:.7em;width:100%;display:grid}
+.qr {color:#0a0f14;border-radius:.4em;width:100%;max-width:8.6em}
+.dim {opacity:.6}
+.small {font:600 .68em/1.2 var(--font);color:var(--muted)}
+.pill {font:700 .72em/1 var(--font);background:var(--accent);color:var(--on-accent);white-space:nowrap;border-radius:999px;padding:.75em 1.1em}
+.code {justify-items:center;gap:.35em;display:grid}
+.codeGroup {border:2px solid var(--accent);background:var(--card);font:700 1.05em/1 var(--font);letter-spacing:.14em;font-variant-numeric:tabular-nums;border-radius:.9em;padding:.45em .6em;position:relative}
+.codeGroup:after {content:"✓";background:var(--accent);width:1.1em;height:1.1em;color:var(--on-accent);letter-spacing:0;border-radius:50%;place-items:center;font-size:.7em;display:grid;position:absolute;top:-.55em;right:-.55em}
+.check {background:var(--accent);width:2.2em;height:2.2em;color:var(--on-accent);border-radius:50%;place-items:center;font-size:1.2em;font-weight:800;display:grid}
+.viewfinder {outline:2px solid var(--line-strong);outline-offset:3px;border-radius:.4em;width:100%;max-width:8.6em;position:relative;overflow:hidden}
+.scanline {background:var(--text);opacity:.8;height:2px;animation:1.6s ease-in-out infinite alternate scan;position:absolute;top:10%;left:-4%;right:-4%}
+@keyframes scan {to{top:88%}}
+.bubble {font:700 1.3em/1 var(--font);background:var(--card);border:1px solid var(--line);color:var(--text);animation:rise .5s var(--ease);border-radius:.9em;padding:.6em .8em}
+@keyframes rise {0%{opacity:0;transform:translateY(6px)}}
+.morph {place-items:center;width:100%;display:grid;position:relative}
+.ghostText {font:700 1.3em/1 var(--font);color:var(--text);animation:dissolve 1.2s var(--ease) forwards;position:absolute}
+@keyframes dissolve {to{opacity:0;filter:blur(6px);letter-spacing:.3em;transform:scale(1.15)}}
+.assemble {animation:assemble 1.2s var(--ease) both}
+@keyframes assemble {0%{opacity:0;filter:blur(4px);transform:scale(.8)}}
+.camera {background:#101418;place-items:center;padding:14% 12% 28%;display:grid;position:absolute;inset:0}
+.frameCorners {background:linear-gradient(#fff,#fff) 0 0/1.1em 2px no-repeat,linear-gradient(#fff,#fff) 0 0/2px 1.1em no-repeat,linear-gradient(#fff,#fff) 100% 0/1.1em 2px no-repeat,linear-gradient(#fff,#fff) 100% 0/2px 1.1em no-repeat,linear-gradient(#fff,#fff) 0 100%/1.1em 2px no-repeat,linear-gradient(#fff,#fff) 0 100%/2px 1.1em no-repeat,linear-gradient(#fff,#fff) 100% 100%/1.1em 2px no-repeat,linear-gradient(#fff,#fff) 100% 100%/2px 1.1em no-repeat;width:100%;max-width:8em;padding:.4em;position:relative}
+.tilt {transform:perspective(300px)rotateX(8deg)rotate(-3deg)}
+.shutter {background:#fff;border-radius:50%;width:2.4em;height:2.4em;margin-left:-1.2em;position:absolute;bottom:8%;left:50%;box-shadow:0 0 0 .25em #101418,0 0 0 .4em #fff}
+.flash:after {content:"";background:#fff;animation:.9s ease-out forwards flash;position:absolute;inset:0}
+@keyframes flash {0%{opacity:0}12%{opacity:1}to{opacity:0}}
+.photoChat {justify-items:end;gap:.4em;width:100%;display:grid}
+.photo {width:82%;animation:rise .5s var(--ease);background:#e6e9ed;border-radius:.7em;padding:.35em}
+.photo .qr {max-width:none}
+.chatIdle {gap:.6em;width:100%;display:grid}
+.chatIdle i {background:#0a0f1412;border-radius:.6em;height:1.4em}
+.chatIdle i:first-child {width:60%}
+.chatIdle i:nth-child(2) {justify-self:end;width:75%}
+.chatIdle i:nth-child(3) {width:45%}
+.mark {width:1.9em;height:1.9em;color:var(--muted)}
+@media (prefers-reduced-motion:reduce) {
+.scanline {animation:none;top:50%}
+.ghostText {opacity:0;animation:none}
+}

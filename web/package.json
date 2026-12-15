@@ -1,0 +1,29 @@
+{
+  "name": "airgap-web",
+  "private": true,
+  "description": "AIR/GAP public website. Next.js static export (output: export). Reconstructed from the 'AIR/GAP preview' build on 2026-12-15.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node ../tools/serve.mjs out",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "jsqr": "1.4.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}

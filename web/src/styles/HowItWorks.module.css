@@ -1,0 +1,72 @@
+.comm {gap:28px;width:100%;display:grid}
+.stage {border-radius:var(--r-card);background:var(--card);border:1px solid var(--line);grid-template-columns:auto minmax(56px,1fr) auto minmax(110px,1.6fr) auto minmax(56px,1fr) auto;grid-template-areas:"offA camA onA net onB camB offB";align-items:center;width:100%;padding:40px clamp(16px,3vw,44px) 28px;display:grid;position:relative}
+.offA {grid-area:offA}
+.camA {grid-area:camA}
+.onA {grid-area:onA}
+.net {grid-area:net}
+.onB {grid-area:onB}
+.camB {grid-area:camB}
+.offB {grid-area:offB}
+.slot {z-index:1;transition:opacity .4s var(--ease);justify-items:center;display:grid;position:relative}
+.layer {place-items:center;padding:10%;display:grid;position:absolute;inset:0}
+.stage [data-l=viewfinder],.stage [data-l=flash],.stage [data-l=photoA],.stage [data-l=photoB],.stage [data-l=scanner],.stage [data-l=token],.stage [data-morph=b] {opacity:0;visibility:hidden}
+.morph {width:76%;height:60%;position:absolute;inset:20% 12%}
+.link {--on:0;place-items:center;height:100%;min-height:40px;display:grid;position:relative}
+.camA span,.camB span {white-space:nowrap;color:color-mix(in srgb, var(--vault-ink) calc(var(--on) * 100%), var(--muted));border:1px dashed color-mix(in srgb, var(--vault) calc(var(--on) * 100%), var(--line-strong));background:var(--card);border-radius:999px;padding:5px 10px;font-size:.75rem;font-weight:700}
+.net:before {content:"";background:var(--courier);height:2px;opacity:calc(.25 + var(--on) * .75);margin-top:-1px;position:absolute;top:50%;left:0;right:0}
+.netLabel {z-index:1;white-space:nowrap;font:600 .75rem/1 var(--font);color:var(--courier);background:var(--card);border:1px solid rgba(243, 156, 18, calc(.3 + var(--on) * .6));border-radius:999px;padding:6px 10px;position:relative}
+.token {--t:0;top:50%;left:calc(var(--t) * (100% - 34px));z-index:2;background:#fff;border-radius:6px;width:34px;height:34px;margin-top:-17px;padding:3px;position:absolute;box-shadow:0 0 0 3px #f39c1259,0 0 24px #f39c128c}
+.token[data-vertical=true] {left:50%;top:calc(var(--t) * (100% - 34px));margin-top:0;margin-left:-17px}
+.tokenQr {color:#0a0f14;border-radius:2px;width:100%}
+.chat {align-content:start;gap:.6em;padding:18% 10% 10%;display:grid;position:absolute;inset:0}
+.chat i {background:#0a0f1412;border-radius:.6em;height:1.3em}
+.chat i:first-child {width:62%}
+.chat i:nth-child(2) {justify-self:end;width:74%}
+.chat i:nth-child(3) {width:46%}
+.bubble {place-self:end;justify-items:end;gap:.3em;width:80%;margin-bottom:8%;display:grid}
+.incoming {justify-self:start;justify-items:start}
+.bubble span {font:600 .66em/1 var(--font);color:#5b6470}
+.photo {background:#e6e9ed;border-radius:.7em;width:100%;padding:.4em}
+.photoQr {color:#0a0f14;width:100%;transform:perspective(200px)rotateX(6deg)rotate(-2deg)}
+.camera {background:#0d1116;padding:12% 10% 30%}
+.frame {background:linear-gradient(#fff,#fff) 0 0/1.1em 2px no-repeat,linear-gradient(#fff,#fff) 0 0/2px 1.1em no-repeat,linear-gradient(#fff,#fff) 100% 0/1.1em 2px no-repeat,linear-gradient(#fff,#fff) 100% 0/2px 1.1em no-repeat,linear-gradient(#fff,#fff) 0 100%/1.1em 2px no-repeat,linear-gradient(#fff,#fff) 0 100%/2px 1.1em no-repeat,linear-gradient(#fff,#fff) 100% 100%/1.1em 2px no-repeat,linear-gradient(#fff,#fff) 100% 100%/2px 1.1em no-repeat;width:100%;padding:.5em;position:relative}
+.camQr {color:#0a0f14;border-radius:.2em;width:100%}
+.frame .camQr {filter:blur(.2px)brightness(.92);transform:perspective(240px)rotateX(10deg)rotate(-4deg)}
+.shutter {background:#fff;border-radius:50%;width:2.4em;height:2.4em;margin-left:-1.2em;position:absolute;bottom:9%;left:50%;box-shadow:0 0 0 .22em #0d1116,0 0 0 .38em #fff}
+.flash {background:#fff;padding:0}
+.idle {color:var(--muted)}
+.mark {opacity:.75;width:2.1em;height:2.1em}
+.scanner {background:#08070b}
+.scanFrame {outline:2px solid var(--line-strong);outline-offset:4px;border-radius:.3em;width:100%;position:relative;overflow:hidden}
+.scanFrame .camQr {opacity:.8}
+.scanline {--y:0;height:3px;left:-4%;right:-4%;top:calc(4% + var(--y) * 90%);background:var(--text);opacity:.85;position:absolute}
+.below {text-align:center;justify-items:center;gap:16px;display:grid}
+.caption {max-width:52ch;min-height:3.2em;color:var(--muted);font-size:1.0625rem}
+.caption strong {color:var(--text)}
+.stepNo {font:700 .875rem/1 var(--font);color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px}
+.services {--on:0;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;list-style:none;display:flex}
+.services li {color:var(--text);background:var(--card);border:1px solid color-mix(in srgb, var(--courier) calc(var(--on) * 100%), var(--line-strong));border-radius:999px;padding:8px 14px;font-size:.8125rem;font-weight:600}
+.servicesNote {color:var(--muted);font-size:.8125rem}
+.controls {justify-items:center;gap:14px;width:100%;display:grid}
+.play {min-width:112px}
+.rail {--sp:0;scrollbar-width:none;border:1px solid var(--line);background:#121a22cc;border-radius:999px;gap:6px;max-width:100%;margin:0;padding:4px;list-style:none;display:flex;overflow-x:auto}
+.rail::-webkit-scrollbar {display:none}
+.rail button {min-height:44px;color:var(--muted);font:600 .8125rem/1 var(--font);white-space:nowrap;cursor:pointer;background:0 0;border:0;border-radius:999px;align-items:center;gap:8px;padding:0 14px;transition:background .2s,color .2s;display:inline-flex;position:relative;overflow:hidden}
+.rail button:hover {color:var(--text);background:var(--surface)}
+.rail button[data-done=true] {color:var(--text)}
+.rail button[aria-current=step] {color:var(--text);background:var(--surface-2)}
+.railNo {font-variant-numeric:tabular-nums;font-size:.75rem}
+.railFill {background:var(--vault-ink);transform-origin:0;width:100%;height:2px;position:absolute;bottom:0;left:0;transform:scaleX(0)}
+.rail button[aria-current=step] .railFill {transform:scaleX(var(--sp))}
+.rail button[data-done=true] .railFill {opacity:.35;transform:scaleX(1)}
+@media (max-width:1080px) {
+.stage {grid-template-columns:auto minmax(44px,1fr) auto minmax(90px,1.4fr) auto minmax(44px,1fr) auto;padding-inline:16px}
+}
+@media (max-width:860px) {
+.stage {grid-template-columns:auto minmax(64px,1fr) auto;grid-template-areas:"offA camA onA"". .net""offB camB onB";justify-content:center;row-gap:4px;padding:28px 12px 20px}
+.net {width:100%;min-height:104px}
+.net:before {width:2px;height:auto;margin:0 0 0 -1px;inset:0 auto 0 50%}
+.netLabel {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+}
+.rail li {flex:none}
+.rail {position:relative}

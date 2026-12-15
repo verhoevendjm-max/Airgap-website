@@ -76,6 +76,28 @@ Status: **UNVERIFIED** = not checkable without the app repo; **CONFLICT** = cont
 | "World's first offline cryptographic vault" (legacy page)                              | UNSUPPORTED                    | Remove the page.                                                                                                                                                                                                        |
 | Vault Phone "never needs a SIM card or network"                                        | UNVERIFIED                     | Does activation/update require connectivity? (Activation is via QR — plausible.)                                                                                                                                        |
 
+### 5a. Claims on the new AIR/GAP site (`web/`, from the preview)
+
+The preview's copy was kept as written. Claims with a source were annotated in the preview itself
+(`web/src/components/anatomy/layers.ts`); the source references point to the app documentation and must
+still be checked against the app before launch. None of these claims was added by the reconstruction.
+
+| Claim (page)                                                                                | Source given in preview       | Status     |
+| ------------------------------------------------------------------------------------------- | ----------------------------- | ---------- |
+| App Lock: PIN of 6+ digits or biometrics, on every screen, works without screen lock (Sec.) | inhoud §2.6, AG-0015, AG-0016 | TO VERIFY  |
+| Messages and keys in Keystore-bound secure storage; no Android/cloud backup (Security)      | inhoud §2.5, claim C12        | TO VERIFY  |
+| ChaCha20-Poly1305, HKDF-SHA256; changed image rejected, old one recognised (Security)       | inhoud §2.2, §2.4, AG-0003    | TO VERIFY  |
+| Forward secrecy "not yet, in development" (Security)                                        | inhoud §2.2                   | TO VERIFY  |
+| Release build asks for no network access; device test still open (Security)                 | inhoud §2.1, NET1–NET4        | TO VERIFY  |
+| Panic wipe erases messages, contacts, keys; quick-settings tile; not forensic (Security)    | inhoud §2.7, AG-0014, AG-0040 | TO VERIFY  |
+| "The Vault Phone works without internet and asks for no network access" (Home)              | — (same as network isolation) | TO VERIFY  |
+| "Cryptographic core tested and reviewed in-house; no independent audit yet" (Home)          | —                             | TO VERIFY  |
+| Pairing in person with a ten-digit code; three QR scans (Home)                              | —                             | TO VERIFY  |
+| iPhone "not yet … planned" (Home FAQ)                                                       | —                             | TO VERIFY  |
+| Access: prepaid, four durations, no account, no auto-renewal; prices not set (Pricing)      | —                             | TO VERIFY  |
+| Activation request `AGLC1:` / response `AGLR1:` formats (Activate)                          | matches old site's licensing  | TO VERIFY  |
+| "AIR/GAP Duo" shown as a future concept, not for sale (Home, Pricing)                       | —                             | OK (label) |
+
 ## 6. Performance (lab only)
 
 Local lab (Lighthouse 13.6, headless Chrome) with third-party CDNs blocked — **optimistic**, see `docs/baseline/2026-12-07/lighthouse-local-lab.json`:

@@ -1,0 +1,20 @@
+# Netlify response headers for the static export (web/out). Inert until web/out is what Netlify
+# publishes (see web/README.md, "Launch checklist"). tools/serve.mjs applies the "/*" block
+# locally so the tests run under the same policy.
+#
+# script-src needs 'unsafe-inline': Next's static export inlines its hydration payload.
+# camera=(self) is for the activation scanner on /activate/ (decoded in the browser, never uploaded).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

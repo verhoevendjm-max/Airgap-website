@@ -5,12 +5,18 @@ Single source of truth for anyone (human or agent) working on the AirGap public 
 ## What this repository is
 
 - The public marketing site for **AirGap Messenger**, served at **https://airgapmessenger.com** (`www.` redirects to the apex).
-- A static, hand-written single page: `index.html` (~99 KB, inline CSS + JS, no build step, no framework).
+- **New site (from 2026-12-15): `web/`**, the red AIR/GAP design as Next.js static-export source (see `web/README.md`). Not live yet.
+- **Live site (until launch):** a static, hand-written single page: `index.html` (~99 KB, inline CSS + JS, no build step, no framework).
 - Two legacy copies are also committed and **publicly reachable**: `airgap-messenger.html` (older dark version) and `airgap-messenger-light-brand-v7.html` (byte-identical to `index.html`).
 - `CNAME` points GitHub Pages at `www.airgapmessenger.com`, but production is actually served by **Netlify** (response headers `server: Netlify`, `cache-status: "Netlify Edge"`). Which Netlify site/branch deploys it, and whether it is linked to this repo, is **not yet confirmed** (no Netlify access from here).
 - Live `index.html` was verified identical to `main` on 2026-12-07.
 
-## Runtime dependencies (third party, loaded on every visit)
+## Runtime dependencies of the new site (`web/`)
+
+None from third parties at runtime: Inter is self-hosted, GSAP 3.15.1, three.js r187 and jsQR 1.4.0 are bundled
+(versions pinned in `web/package.json`). No analytics, no CDNs, no external requests.
+
+## Runtime dependencies of the old live site (third party, loaded on every visit)
 
 | Resource                                            | Purpose                 | Notes                                               |
 | --------------------------------------------------- | ----------------------- | --------------------------------------------------- |
@@ -37,15 +43,16 @@ The Flutter app repository was not available to this audit. Every claim below mu
 ## Working here
 
 ```bash
-npm ci
-npm run serve                 # http://127.0.0.1:4173
+npm ci && npm ci --prefix web
+npm run build                 # static export into web/out/
+npm run serve                 # http://127.0.0.1:4173 (serves web/out with the _headers policy)
 npx playwright install        # once (CI does this automatically)
-npm test                      # smoke + a11y + visual (visual needs approved baselines)
+npm test                      # every page × 3 viewports, navigation, interactions, axe
 npm run lhci                  # Lighthouse CI against the local server
 node tools/baseline.mjs <url> docs/baseline/<date>   # screenshots + axe summary
 ```
 
-Sandboxes without internet access: set `OFFLINE_CDN=1` (serves pinned GSAP/qrcodejs from `node_modules`, drops Google Fonts) and `PW_CHROME_PATH=/path/to/chrome` if Playwright browsers cannot be downloaded.
+Set `PW_CHROME_PATH=/path/to/chrome` if Playwright browsers cannot be downloaded.
 
 ## Related documents
 

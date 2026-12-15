@@ -1,0 +1,12 @@
+.head {padding-top:calc(var(--header-h) + clamp(32px, 5vw, 72px))}
+.head :global(.inner) {justify-items:start;gap:18px;display:grid}
+.crumbs {color:var(--muted);gap:10px;font-size:.875rem;font-weight:600;display:flex}
+.crumbs a {text-decoration:none}
+.crumbs a:hover {color:var(--text)}
+.title {font-size:clamp(2.5rem,5.4vw,4rem)}
+.meta {flex-wrap:wrap;gap:10px;display:flex}
+.outline {gap:18px;max-width:760px;padding:clamp(24px,3vw,32px);display:grid}
+.outlineTitle {font-size:clamp(1.3rem,2vw,1.5rem)}
+.outline ol {color:var(--muted);gap:10px;padding-left:1.4em;display:grid}
+.outline li::marker {color:var(--text);font-weight:700}
+.gate {color:var(--muted);font-size:.9375rem}

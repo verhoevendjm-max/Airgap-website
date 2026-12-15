@@ -23,12 +23,17 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - uses: actions/setup-node@v4
-        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+        with:
+          node-version: '${{ env.NODE_VERSION }}'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
       - run: npm ci
+      - run: npm ci --prefix web && npm run build
       - run: npm run format:check
-      # The current page has known validation issues (see WEBSITE_AUDIT.md). Non-blocking until fixed.
+      - run: npm run typecheck
       - run: npm run validate:html
-        continue-on-error: true
 
   browser-tests:
     name: Browser tests (${{ matrix.suite }})
@@ -36,13 +41,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [smoke, a11y]
+        suite: [site, a11y]
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - uses: actions/setup-node@v4
-        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+        with:
+          node-version: '${{ env.NODE_VERSION }}'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
       - run: npm ci
+      - run: npm ci --prefix web && npm run build
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npx playwright test tests/${{ matrix.suite }}.spec.ts
         env: { CROSS_BROWSER: '1' }
@@ -62,10 +73,17 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - uses: actions/setup-node@v4
-        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+        with:
+          node-version: '${{ env.NODE_VERSION }}'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
       - run: npm ci
+      - run: npm ci --prefix web && npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test tests/visual.spec.ts --update-snapshots=none
+        env: { VISUAL: '1' }
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -82,8 +100,14 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - uses: actions/setup-node@v4
-        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+        with:
+          node-version: '${{ env.NODE_VERSION }}'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
       - run: npm ci
+      - run: npm ci --prefix web && npm run build
       - run: npm run lhci
       - uses: actions/upload-artifact@v4
         if: always()
@@ -99,10 +123,16 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - uses: actions/setup-node@v4
-        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+        with:
+          node-version: '${{ env.NODE_VERSION }}'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
       - run: npm ci
+      - run: npm ci --prefix web && npm run build
       - run: |
-          node tools/serve.mjs &
+          node tools/serve.mjs web/out &
           sleep 1
           npm run links
 
@@ -113,9 +143,17 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - uses: actions/setup-node@v4
-        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+        with:
+          node-version: '${{ env.NODE_VERSION }}'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
       - run: npm ci
+      - run: npm ci --prefix web
       # Dev-only tooling; fail on high/critical.
       - run: npm audit --audit-level=high
+      # Site runtime dependencies (shipped to visitors).
+      - run: npm audit --prefix web --omit=dev --audit-level=moderate
       - uses: actions/dependency-review-action@v4
         if: github.event_name == 'pull_request'

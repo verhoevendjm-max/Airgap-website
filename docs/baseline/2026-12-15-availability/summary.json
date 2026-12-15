@@ -1,0 +1,92 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "capturedAt": "2026-12-15T04:40:14.523Z",
+  "offlineCdn": true,
+  "desktop": {
+    "pageHeight": 12450,
+    "scrollWidth": 1440,
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 40,
+        "sample": [
+          {
+            "target": ".activate-teaser-text > .eyebrow",
+            "msg": "Element has insufficient color contrast of 4.19 (foreground color: #3974f6, background color: #ffffff, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": "#how > .wrap > .section-head.reveal.in > .eyebrow",
+            "msg": "Element has insufficient color contrast of 4.19 (foreground color: #3974f6, background color: #ffffff, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".active > .num",
+            "msg": "Element has insufficient color contrast of 4.19 (foreground color: #3974f6, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".how-step-block[data-index=\"1\"] > .num",
+            "msg": "Element has insufficient color contrast of 1.28 (foreground color: #d7e3fd, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  "tablet": {
+    "pageHeight": 14460,
+    "scrollWidth": 820,
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 41,
+        "sample": [
+          {
+            "target": ".activate-teaser-text > .eyebrow",
+            "msg": "Element has insufficient color contrast of 4.19 (foreground color: #3974f6, background color: #ffffff, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": "#how > .wrap > .section-head.reveal.in > .eyebrow",
+            "msg": "Element has insufficient color contrast of 4.19 (foreground color: #3974f6, background color: #ffffff, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".active > .num",
+            "msg": "Element has insufficient color contrast of 4.19 (foreground color: #3974f6, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".how-step-block[data-index=\"1\"] > .num",
+            "msg": "Element has insufficient color contrast of 1.28 (foreground color: #d7e3fd, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  "mobile": {
+    "pageHeight": 18148,
+    "scrollWidth": 390,
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 41,
+        "sample": [
+          {
+            "target": ".activate-teaser-text > .eyebrow",
+            "msg": "Element has insufficient color contrast of 4.19 (foreground color: #3974f6, background color: #ffffff, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": "#how > .wrap > .section-head.reveal.in > .eyebrow",
+            "msg": "Element has insufficient color contrast of 4.19 (foreground color: #3974f6, background color: #ffffff, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".active > .num",
+            "msg": "Element has insufficient color contrast of 4.19 (foreground color: #3974f6, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".how-step-block[data-index=\"1\"] > .num",
+            "msg": "Element has insufficient color contrast of 1.28 (foreground color: #d7e3fd, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  }
+}

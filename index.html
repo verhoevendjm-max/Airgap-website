@@ -80,6 +80,7 @@
   .hero-ctas{ display:flex; gap:16px; justify-content:center; margin-top:38px; flex-wrap:wrap; }
   /* store availability buttons */
   .store-row{ display:flex; gap:12px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+  .release-status{ margin:18px 0 0; font-size:13.5px; color:var(--text-mid); }
   .store-btn{
     display:inline-flex; align-items:center; gap:11px; padding:11px 20px; border-radius:14px;
     border:1px solid var(--panel-border); background:rgba(255,255,255,0.04);
@@ -705,16 +706,7 @@
         <a href="#activate" class="btn btn-primary">Activate AirGap</a>
         <a href="#how" class="btn btn-secondary">See how it works</a>
       </div>
-      <div class="store-row">
-        <a href="#" class="store-btn available" aria-label="Get AirGap on Google Play — available now">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v17L18.5 12 5 3.5Z"/><path d="M5 3.5 14.8 13M5 20.5 14.8 11"/></svg>
-          <span class="st-lines"><span class="st-top">Available now</span><span class="st-main">Google Play</span></span>
-        </a>
-        <span class="store-btn disabled" aria-disabled="true" aria-label="iPhone version in development">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.5" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 19h3"/></svg>
-          <span class="st-lines"><span class="st-top">Coming soon</span><span class="st-main">iPhone</span></span>
-        </span>
-      </div>
+      <p class="release-status">In development · not yet available in app stores</p>
     </div>
   </div>
 
@@ -835,7 +827,7 @@
       <h2 class="display">Secure communication where readable information stays offline.</h2>
       <p class="lede">Today, AirGap is built for secure text communication. The same offline-first architecture is being developed toward larger files and images: readable content stays on offline devices, while only encrypted data is transported online.</p>
       <div class="category-grid">
-        <span class="category-chip now">Text communication · available now</span>
+        <span class="category-chip now">Text communication · in development</span>
         <span class="category-chip">Passwords · future</span>
         <span class="category-chip">Recovery phrases · future</span>
         <span class="category-chip">Sensitive documents · future</span>
@@ -1060,7 +1052,7 @@
         <h3>Not for</h3>
         <ul>
           <li><span class="dot"></span> Everyday group chats</li>
-          <li><span class="dot"></span> Large files and images in the current release</li>
+          <li><span class="dot"></span> Large files and images, for now</li>
           <li><span class="dot"></span> Anyone who won't carry a second phone</li>
           <li><span class="dot"></span> Conversations that need instant back-and-forth</li>
           <li><span class="dot"></span> Replacing WhatsApp or Signal day to day</li>
@@ -1090,19 +1082,9 @@
     <h2 class="display reveal">AirGap. Share in secret.</h2>
     <p class="lede reveal">AirGap keeps readable information on offline devices and uses the internet only to move encrypted data.</p>
     <div class="final-ctas reveal">
-      <a href="#" class="btn btn-primary" style="font-size:16px; padding:17px 34px;">Get AirGap</a>
       <a href="#security" class="btn btn-ghost" style="font-size:15px; padding:16px 28px;">Read the Security Model</a>
     </div>
-    <div class="store-row reveal">
-      <a href="#" class="store-btn available" aria-label="Get AirGap on Google Play — available now">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5v17L18.5 12 5 3.5Z"/><path d="M5 3.5 14.8 13M5 20.5 14.8 11"/></svg>
-        <span class="st-lines"><span class="st-top">Available now</span><span class="st-main">Google Play</span></span>
-      </a>
-      <span class="store-btn disabled" aria-disabled="true" aria-label="iPhone version in development">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.5" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 19h3"/></svg>
-        <span class="st-lines"><span class="st-top">Coming soon</span><span class="st-main">iPhone</span></span>
-      </span>
-    </div>
+    <p class="release-status reveal">In development · not yet available in app stores</p>
   </div>
 </section>
 

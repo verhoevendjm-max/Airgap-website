@@ -1,0 +1,92 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "capturedAt": "2026-12-15T08:10:05.325Z",
+  "offlineCdn": true,
+  "desktop": {
+    "pageHeight": 12450,
+    "scrollWidth": 1440,
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 20,
+        "sample": [
+          {
+            "target": ".how-step-block[data-index=\"1\"] > .num",
+            "msg": "Element has insufficient color contrast of 1.32 (foreground color: #d5e0f9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".note",
+            "msg": "Element has insufficient color contrast of 1.27 (foreground color: #e0e2e6, background color: #fcfdfd, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".how-step-block[data-index=\"1\"] > h3",
+            "msg": "Element has insufficient color contrast of 1.53 (foreground color: #cfd1d4, background color: #ffffff, font size: 19.5pt (26px), font weight: normal). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": ".how-step-block[data-index=\"2\"] > .num",
+            "msg": "Element has insufficient color contrast of 1.32 (foreground color: #d5e0f9, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  "tablet": {
+    "pageHeight": 14460,
+    "scrollWidth": 820,
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 20,
+        "sample": [
+          {
+            "target": ".how-step-block[data-index=\"1\"] > .num",
+            "msg": "Element has insufficient color contrast of 1.32 (foreground color: #d5e0f9, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".note",
+            "msg": "Element has insufficient color contrast of 1.27 (foreground color: #e0e2e6, background color: #fcfdfd, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".how-step-block[data-index=\"1\"] > h3",
+            "msg": "Element has insufficient color contrast of 1.53 (foreground color: #cfd1d4, background color: #ffffff, font size: 14.3pt (19px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".how-step-block[data-index=\"2\"] > .num",
+            "msg": "Element has insufficient color contrast of 1.32 (foreground color: #d5e0f9, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  "mobile": {
+    "pageHeight": 18148,
+    "scrollWidth": 390,
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 20,
+        "sample": [
+          {
+            "target": ".how-step-block[data-index=\"1\"] > .num",
+            "msg": "Element has insufficient color contrast of 1.32 (foreground color: #d5e0f9, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".note",
+            "msg": "Element has insufficient color contrast of 1.27 (foreground color: #e0e2e6, background color: #fcfdfd, font size: 8.6pt (11.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".how-step-block[data-index=\"1\"] > h3",
+            "msg": "Element has insufficient color contrast of 1.53 (foreground color: #cfd1d4, background color: #ffffff, font size: 14.3pt (19px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ".how-step-block[data-index=\"2\"] > .num",
+            "msg": "Element has insufficient color contrast of 1.32 (foreground color: #d5e0f9, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  }
+}

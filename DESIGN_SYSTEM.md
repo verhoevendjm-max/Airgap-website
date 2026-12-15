@@ -6,16 +6,16 @@ Status: **documents the current site (as-is) and a proposed direction.** The pro
 
 The file contains a dark base theme and a "light brand v7" override layer; only the light values are visible in production.
 
-| Token                          | Light (live)                                          | Dark (dead code) |
-| ------------------------------ | ----------------------------------------------------- | ---------------- |
-| `--bg`                         | `#FFFFFF`                                             | `#050505`        |
-| `--surface` / `--surface-blue` | `#F7F8FC` / `#F3F7FF`                                 | —                |
-| `--panel-border` / `--divider` | `#E5E9F0` / `#E9EDF3`                                 | rgba white       |
-| `--text-hi` / `--navy`         | `#111827`                                             | `#f5f6f8`        |
-| `--text-mid`                   | `#475467`                                             | `#b9bcc4`        |
-| `--text-lo`                    | `#667085`                                             | `#8a8f98`        |
-| `--accent`                     | `#3974F6` (4.19:1 on white — fails AA for small text) | `#4F8CFF`        |
-| `--bad`                        | `#C85B59`                                             | `#ff8a65`        |
+| Token                          | Light (live)                                                                    | Dark (dead code) |
+| ------------------------------ | ------------------------------------------------------------------------------- | ---------------- |
+| `--bg`                         | `#FFFFFF`                                                                       | `#050505`        |
+| `--surface` / `--surface-blue` | `#F7F8FC` / `#F3F7FF`                                                           | —                |
+| `--panel-border` / `--divider` | `#E5E9F0` / `#E9EDF3`                                                           | rgba white       |
+| `--text-hi` / `--navy`         | `#111827`                                                                       | `#f5f6f8`        |
+| `--text-mid`                   | `#475467`                                                                       | `#b9bcc4`        |
+| `--text-lo`                    | `#667085`                                                                       | `#8a8f98`        |
+| `--accent`                     | `#2F64E0` (5.22:1 on white; was `#3974F6`, changed 2026-12-15 to match the app) | `#4F8CFF`        |
+| `--bad`                        | `#B04A48`                                                                       | `#ff8a65`        |
 
 Type: Space Grotesk (display), Inter (body), JetBrains Mono (labels). Hero `h1` `clamp(36px, 5.2vw, 72px)`, section `h2` `clamp(30px, 3.6vw, 46px)`. Radii 20 px cards, 100 px pills. No spacing scale; values are ad hoc.
 

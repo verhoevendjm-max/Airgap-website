@@ -816,6 +816,7 @@ export function createAnatomyScene(opts: {
       (glow.material as Material).dispose();
       pmrem.dispose();
       renderer.dispose();
+      renderer.forceContextLoss(); // free the GPU context now, not when the browser evicts it
     },
   };
 }

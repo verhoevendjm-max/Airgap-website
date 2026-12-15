@@ -84,15 +84,18 @@ export function SiteHeader() {
   // Close the sheet on navigation.
   useEffect(() => setOpen(false), [pathname]);
 
+  /** Close and hand focus back to "More" (Escape, scrim). */
+  const close = () => {
+    setOpen(false);
+    moreRef.current?.focus();
+  };
+
   // When open: focus the first link, close on Escape and return focus to "More".
   useEffect(() => {
     if (!open) return;
     sheetRef.current?.querySelector('a')?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        moreRef.current?.focus();
-      }
+      if (e.key === 'Escape') close();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -137,7 +140,20 @@ export function SiteHeader() {
           </li>
         </ul>
       </nav>
-      <div id="all-pages" ref={sheetRef} className={css.sheet} hidden={!open} role="dialog" aria-label="All pages">
+      <div
+        id="all-pages"
+        ref={sheetRef}
+        className={css.sheet}
+        hidden={!open}
+        role="dialog"
+        aria-label="All pages"
+        // Non-modal sheet: close when a link is chosen (also the current page) or focus leaves it.
+        onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(false)}
+        onBlur={(e) => {
+          const to = e.relatedTarget as Node | null;
+          if (to && !sheetRef.current?.contains(to) && to !== moreRef.current) setOpen(false);
+        }}
+      >
         {SHEET_GROUPS.map((group) => (
           <div key={group.title} className={css.group}>
             <h2>{group.title}</h2>
@@ -153,7 +169,7 @@ export function SiteHeader() {
           </div>
         ))}
       </div>
-      {open && <button type="button" className={css.scrim} aria-label="Close pages" onClick={() => setOpen(false)} />}
+      {open && <button type="button" className={css.scrim} aria-label="Close pages" onClick={close} />}
     </>
   );
 }

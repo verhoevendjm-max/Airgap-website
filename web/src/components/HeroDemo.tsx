@@ -29,11 +29,13 @@ export function HeroDemo() {
       return;
     }
     let timers: number[] = [];
+    let loops = 0;
+    const MAX_LOOPS = 3; // then rest on the final frame: no endless motion next to the text
     const showQr = (from: number) => {
       timers.push(window.setTimeout(() => setPhase('press'), from + 600));
       timers.push(window.setTimeout(() => setPhase('qr'), from + 900));
       timers.push(window.setTimeout(() => setPhase('photo'), from + 2300));
-      timers.push(window.setTimeout(cycle, from + 6800));
+      if (++loops < MAX_LOOPS) timers.push(window.setTimeout(cycle, from + 6800));
     };
     const cycle = () => {
       timers.forEach(clearTimeout);

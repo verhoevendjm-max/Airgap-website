@@ -305,7 +305,7 @@ export function SendFlow() {
         </div>
       </div>
       <div className={css.below}>
-        <p className={css.caption} aria-live="polite">
+        <p className={css.caption} aria-live={playing ? 'off' : 'polite'}>
           <span className={css.stepNo}>{String(step + 1).padStart(2, '0')}</span>
           <strong>{cur.title}.</strong> {cur.caption}
         </p>

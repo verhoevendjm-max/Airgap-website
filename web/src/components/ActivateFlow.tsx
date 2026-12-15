@@ -54,8 +54,12 @@ export function ActivateFlow() {
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const timer = useRef<number | null>(null);
+  const attempt = useRef(0); // bumps on every start/stop, so a late camera grant can be discarded
+  const [starting, setStarting] = useState(false);
 
   const stopCamera = () => {
+    attempt.current++;
+    setStarting(false);
     if (timer.current) window.clearInterval(timer.current);
     timer.current = null;
     stream.current?.getTracks().forEach((t) => t.stop());
@@ -81,11 +85,20 @@ export function ActivateFlow() {
       setReqErr('This browser cannot use the camera here. Upload a photo of the code or paste it instead.');
       return;
     }
+    const id = ++attempt.current;
+    setStarting(true);
+    let s: MediaStream | null = null;
     try {
-      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      const v = video.current;
+      // Stopped, switched tab or unmounted while the permission prompt was open: release at once.
+      if (id !== attempt.current || !v) {
+        s.getTracks().forEach((t) => t.stop());
+        return;
+      }
       stream.current = s;
       setCameraOn(true);
-      const v = video.current!;
+      setStarting(false);
       v.srcObject = s;
       await v.play();
       const canvas = document.createElement('canvas');
@@ -102,6 +115,9 @@ export function ActivateFlow() {
         }
       }, 250);
     } catch {
+      s?.getTracks().forEach((t) => t.stop());
+      if (id !== attempt.current) return;
+      stopCamera();
       setReqErr('Camera access was not allowed. You can upload a photo of the code or paste it instead.');
     }
   };
@@ -121,6 +137,7 @@ export function ActivateFlow() {
       canvas.height = Math.round(bmp.height * scale);
       const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
       ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      bmp.close();
       const found = decode(ctx.getImageData(0, 0, canvas.width, canvas.height));
       if (found) accept(found);
       else setReqErr('No code found in this image. Make sure the whole code is sharp and in view.');
@@ -201,8 +218,8 @@ export function ActivateFlow() {
                   Stop camera
                 </button>
               ) : (
-                <button type="button" className="btn btn-secondary" onClick={startCamera}>
-                  Start camera
+                <button type="button" className="btn btn-secondary" onClick={startCamera} disabled={starting}>
+                  {starting ? 'Starting camera…' : 'Start camera'}
                 </button>
               )}
             </>
@@ -230,16 +247,13 @@ export function ActivateFlow() {
             </>
           )}
         </div>
-        {notice && (
-          <p className={css.ok} role="status">
-            {notice}
-          </p>
-        )}
-        {reqErr && (
-          <p className={css.err} role="alert">
-            {reqErr}
-          </p>
-        )}
+        {/* Live regions stay mounted so screen readers announce the text when it changes. */}
+        <p className={notice ? css.ok : undefined} role="status">
+          {notice}
+        </p>
+        <p className={reqErr ? css.err : undefined} role="alert">
+          {reqErr}
+        </p>
       </fieldset>
       <fieldset className={css.step}>
         <legend>

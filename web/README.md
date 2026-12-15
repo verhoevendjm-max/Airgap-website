@@ -68,8 +68,9 @@ The tests check both modes (`NEXT_PUBLIC_INDEXING=1 npm test` for launch mode).
 
 ## Launch checklist (needs Danny's approval; nothing here has been done)
 
-1. Netlify: base directory `web`, build command `npm run build`, publish directory `web/out`,
-   environment `NEXT_PUBLIC_INDEXING=1`, Node 22. Check the deploy preview first.
+1. Netlify: base directory `web`, build command `npm run build`, publish directory `web/out`, Node 22.
+   Set `NEXT_PUBLIC_INDEXING=1` for the **production context only**, so deploy previews and
+   branch deploys stay noindex. Check a deploy preview first.
 2. `_headers` (CSP, Permissions-Policy, HSTS, caching) takes effect with that publish directory.
    Check the response headers on the deploy preview.
 3. Confirm the canonical host: the site uses `https://airgapmessenger.com` (www redirects to it).

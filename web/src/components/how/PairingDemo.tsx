@@ -222,7 +222,7 @@ export function PairingDemo() {
           </Device>
         </div>
       </div>
-      <p className={css.caption} aria-live="polite">
+      <p className={css.caption} aria-live={s.playing ? 'off' : 'polite'}>
         <strong>{cur.title}.</strong> {cur.caption}
       </p>
       <Controls s={s} titles={PAIRING_STEPS.map((p) => p.title)} label="pairing" id="pairing-stage" />

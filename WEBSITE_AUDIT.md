@@ -80,7 +80,8 @@ Status: **UNVERIFIED** = not checkable without the app repo; **CONFLICT** = cont
 
 The preview's copy was kept as written. Claims with a source were annotated in the preview itself
 (`web/src/components/anatomy/layers.ts`); the source references point to the app documentation and must
-still be checked against the app before launch. None of these claims was added by the reconstruction.
+still be checked against the app before launch. None of these claims was added by the reconstruction;
+all come from the preview copy. **Launch is blocked until every TO VERIFY row is verified or the sentence is removed.**
 
 | Claim (page)                                                                                | Source given in preview       | Status     |
 | ------------------------------------------------------------------------------------------- | ----------------------------- | ---------- |

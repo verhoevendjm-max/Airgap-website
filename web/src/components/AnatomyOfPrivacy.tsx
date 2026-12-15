@@ -182,7 +182,10 @@ export function AnatomyOfPrivacy() {
 
     const onResize = () => drawOverlay(trigger.current?.progress ?? 0);
     window.addEventListener('resize', onResize);
-    start();
+    start().catch(() => {
+      // three.js or GSAP failed to load (offline, blocked): show the static version with all panels.
+      if (!disposed) setMode('static');
+    });
     return () => {
       disposed = true;
       stopObserving();
